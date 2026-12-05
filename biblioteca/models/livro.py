@@ -28,6 +28,12 @@ class Livro(models.Model):
         verbose_name="Data da publicação",
     )
     
+    numero_paginas = models.PositiveIntegerField(
+        null=True,
+        blank=True,
+        verbose_name="Número de páginas",
+    )
+    
     capa_url = models.URLField(
         blank=True,
         verbose_name="URL da capa",
