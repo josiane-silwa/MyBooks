@@ -25,7 +25,7 @@ class Livro(models.Model):
     data_publicacao = models.DateField(
         null=True,
         blank=True,
-        verbose_name="Número de páginas",
+        verbose_name="Data da publicação",
     )
     
     capa_url = models.URLField(
