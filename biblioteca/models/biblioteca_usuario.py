@@ -56,7 +56,7 @@ class BibliotecaUsuario(models.Model):
         auto_now_add=True,
     )
     
-    atualzado_em = models.DateTimeField(
+    atualizado_em = models.DateTimeField(
         auto_now=True,
     )
     
