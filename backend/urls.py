@@ -15,10 +15,16 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenVerifyView
 from biblioteca.views.autenticacao import EmailTokenObtainPairView
+from rest_framework.routers import DefaultRouter
 from biblioteca.views.cadastro import CadastroUsuarioView
+from biblioteca.views.livro import LivroViewSet
+
+router = DefaultRouter()
+
+router.register(r"livros", LivroViewSet, basename="livro",)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,5 +36,7 @@ urlpatterns = [
     path("api/token/verify/", TokenVerifyView.as_view(), name="token_verify",),
     
     path("api/usuarios/cadastro/",CadastroUsuarioView.as_view(),
-         name="usuario_cadastro",)    
+         name="usuario_cadastro",),  
+    
+    path("api/", include(router.urls)), 
 ]
