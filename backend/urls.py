@@ -21,10 +21,12 @@ from biblioteca.views.autenticacao import EmailTokenObtainPairView
 from rest_framework.routers import DefaultRouter
 from biblioteca.views.cadastro import CadastroUsuarioView
 from biblioteca.views.livro import LivroViewSet
+from biblioteca.views.autor import AutorViewSet
 
 router = DefaultRouter()
 
 router.register(r"livros", LivroViewSet, basename="livro",)
+router.register(r"autores", AutorViewSet, basename="autor",)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
